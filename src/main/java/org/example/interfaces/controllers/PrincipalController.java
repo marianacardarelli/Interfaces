@@ -4,7 +4,9 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -13,12 +15,14 @@ import org.example.interfaces.data.MascotaDAO;
 import org.example.interfaces.models.Mascota;
 
 import java.net.URL;
+import java.util.Optional;
 import java.util.ResourceBundle;
 
 /**
  * Controlador de la ventana principal.
  * <p>
- * Muestra el listado de mascotas (H1) y permite buscarlas por nombre (H2).
+ * Muestra el listado de mascotas (H1), permite buscarlas por nombre (H2)
+ * y darlas de baja (H3).
  * </p>
  */
 public class PrincipalController implements Initializable {
@@ -82,7 +86,8 @@ public class PrincipalController implements Initializable {
     /**
      * Se invoca automáticamente después de cargar el FXML.
      * <p>
-     * Configura las columnas de la tabla, carga las mascotas y prepara la búsqueda.
+     * Configura las columnas de la tabla, carga las mascotas, prepara la
+     * búsqueda y desactiva el botón Eliminar mientras no haya selección.
      * </p>
      */
     @Override
@@ -97,6 +102,12 @@ public class PrincipalController implements Initializable {
 
         /* H2: cada vez que cambia el texto de búsqueda, se vuelve a filtrar */
         txtBuscar.textProperty().addListener((observable, oldValue, newValue) -> cargarTabla());
+
+        /* H3: sin fila seleccionada no se puede eliminar (diseño defensivo) */
+        btnEliminar.setDisable(true);
+        tablaMascotas.getSelectionModel().selectedItemProperty().addListener((observable, oldSelection, newSelection) -> {
+            btnEliminar.setDisable(newSelection == null);
+        });
     }
 
     /**
@@ -133,11 +144,27 @@ public class PrincipalController implements Initializable {
     }
 
     /**
-     * Botón "Eliminar". Se implementa en la H3.
+     * H3: botón "Eliminar". Pide confirmación y, si se acepta, borra la
+     * mascota seleccionada (sus visitas se borran con ella) y recarga la tabla.
      *
      * @param actionEvent evento generado al pulsar el botón
      */
     @FXML
     public void eliminarMascota(ActionEvent actionEvent) {
+        Mascota seleccionada = tablaMascotas.getSelectionModel().getSelectedItem();
+        if (seleccionada == null) {
+            return;
+        }
+
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Eliminar mascota");
+        alert.setHeaderText("¿Eliminar a " + seleccionada.getNombre() + "?");
+        alert.setContentText("También se borrarán sus visitas. Esta acción no se puede deshacer.");
+        Optional<ButtonType> respuesta = alert.showAndWait();
+
+        if (respuesta.isPresent() && respuesta.get() == ButtonType.OK) {
+            mascotaDAO.deleteById(seleccionada.getId());
+            cargarTabla();
+        }
     }
 }
