@@ -11,10 +11,17 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
 
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
 <BorderPane prefHeight="600.0" prefWidth="900.0" stylesheets="@../css/Styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.interfaces.controllers.PrincipalController">
    <top>
       <HBox alignment="CENTER_LEFT" spacing="15.0" styleClass="cabecera" BorderPane.alignment="CENTER">
          <children>
+            <ImageView fitHeight="48.0" fitWidth="48.0" preserveRatio="true">
+               <image>
+                  <Image url="@../images/logo.png" />
+               </image>
+            </ImageView>
             <Label styleClass="titulo" text="Clínica Huellas" />
             <Pane HBox.hgrow="ALWAYS" />
             <Label styleClass="alumno" text="Mariana Cardarelli" />
