@@ -5,10 +5,13 @@ import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 import org.example.interfaces.common.AppContext;
 import org.example.interfaces.common.SceneNavigator;
 import org.example.interfaces.data.MascotaDAO;
@@ -16,12 +19,14 @@ import org.example.interfaces.models.Mascota;
 import org.example.interfaces.models.Visita;
 
 import java.net.URL;
+import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ResourceBundle;
 
 /**
  * Controlador de la ficha de una mascota.
- * Muestra todos sus datos, su historial de visitas y el total facturado.
+ * Muestra todos sus datos, su historial de visitas y el total facturado (H6),
+ * y permite registrar visitas nuevas (H7).
  */
 public class FichaController implements Initializable {
 
@@ -54,6 +59,18 @@ public class FichaController implements Initializable {
 
     @FXML
     private TableColumn<Visita, String> colImporte;
+
+    @FXML
+    private DatePicker dateVisita;
+
+    @FXML
+    private TextField txtMotivo;
+
+    @FXML
+    private TextField txtImporte;
+
+    @FXML
+    private Button btnRegistrar;
 
     @FXML
     private Label lblTotalFacturado;
@@ -142,6 +159,59 @@ public class FichaController implements Initializable {
             total += visita.getImporte();
         }
         lblTotalFacturado.setText("Total facturado: " + String.format("%.2f €", total));
+    }
+
+    /**
+     * H7: valida los datos de la visita y, si son correctos, la registra
+     * en la mascota y actualiza al momento el historial, el total y la
+     * fecha de última visita.
+     *
+     * @param event evento del botón Registrar
+     */
+    @FXML
+    void registrarVisita(ActionEvent event) {
+        LocalDate fecha = dateVisita.getValue();
+        String motivo = txtMotivo.getText().trim();
+        String textoImporte = txtImporte.getText().trim().replace(",", ".");
+
+        // Los tres campos son necesarios para registrar una visita
+        if (fecha == null || motivo.isEmpty() || textoImporte.isEmpty()) {
+            Alert alerta = new Alert(Alert.AlertType.WARNING);
+            alerta.setTitle("Datos incompletos");
+            alerta.setHeaderText(null);
+            alerta.setContentText("Fecha, motivo e importe son obligatorios.");
+            alerta.showAndWait();
+            return;
+        }
+
+        // El importe tiene que ser un número mayor o igual que 0
+        double importe;
+        try {
+            importe = Double.parseDouble(textoImporte);
+        } catch (NumberFormatException e) {
+            importe = -1;
+        }
+        if (importe < 0) {
+            Alert alerta = new Alert(Alert.AlertType.WARNING);
+            alerta.setTitle("Importe no válido");
+            alerta.setHeaderText(null);
+            alerta.setContentText("El importe tiene que ser un número (por ejemplo 25 o 25,50).");
+            alerta.showAndWait();
+            return;
+        }
+
+        Visita visita = new Visita(null, fecha, motivo, importe);
+        mascotaDAO.registrarVisita(mascota.getId(), visita);
+
+        // Refrescar la pantalla al momento
+        cargarVisitas();
+        actualizarTotal();
+        mostrarDatos();
+
+        // Limpiar el formulario para la siguiente visita
+        dateVisita.setValue(null);
+        txtMotivo.clear();
+        txtImporte.clear();
     }
 
     /**

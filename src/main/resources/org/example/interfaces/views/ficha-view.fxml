@@ -2,9 +2,11 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
@@ -27,40 +29,52 @@
         <VBox spacing="8.0" BorderPane.alignment="CENTER">
             <children>
                 <Label styleClass="subtitulo" text="Ficha de mascota" />
-                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                <HBox spacing="40.0">
                     <children>
-                        <Label prefWidth="200.0" text="Nombre:" />
-                        <Label fx:id="lblNombre" text="-" />
-                    </children>
-                </HBox>
-                <HBox alignment="CENTER_LEFT" spacing="10.0">
-                    <children>
-                        <Label prefWidth="200.0" text="Especie:" />
-                        <Label fx:id="lblEspecie" text="-" />
-                    </children>
-                </HBox>
-                <HBox alignment="CENTER_LEFT" spacing="10.0">
-                    <children>
-                        <Label prefWidth="200.0" text="Fecha de nacimiento:" />
-                        <Label fx:id="lblFechaNacimiento" text="-" />
-                    </children>
-                </HBox>
-                <HBox alignment="CENTER_LEFT" spacing="10.0">
-                    <children>
-                        <Label prefWidth="200.0" text="Dueño:" />
-                        <Label fx:id="lblDueno" text="-" />
-                    </children>
-                </HBox>
-                <HBox alignment="CENTER_LEFT" spacing="10.0">
-                    <children>
-                        <Label prefWidth="200.0" text="Teléfono:" />
-                        <Label fx:id="lblTelefono" text="-" />
-                    </children>
-                </HBox>
-                <HBox alignment="CENTER_LEFT" spacing="10.0">
-                    <children>
-                        <Label prefWidth="200.0" text="Última visita:" />
-                        <Label fx:id="lblUltimaVisita" text="-" />
+                        <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                            <children>
+                                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                    <children>
+                                        <Label prefWidth="170.0" text="Nombre:" />
+                                        <Label fx:id="lblNombre" text="-" />
+                                    </children>
+                                </HBox>
+                                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                    <children>
+                                        <Label prefWidth="170.0" text="Especie:" />
+                                        <Label fx:id="lblEspecie" text="-" />
+                                    </children>
+                                </HBox>
+                                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                    <children>
+                                        <Label prefWidth="170.0" text="Fecha de nacimiento:" />
+                                        <Label fx:id="lblFechaNacimiento" text="-" />
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+                        <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                            <children>
+                                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                    <children>
+                                        <Label prefWidth="120.0" text="Dueño:" />
+                                        <Label fx:id="lblDueno" text="-" />
+                                    </children>
+                                </HBox>
+                                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                    <children>
+                                        <Label prefWidth="120.0" text="Teléfono:" />
+                                        <Label fx:id="lblTelefono" text="-" />
+                                    </children>
+                                </HBox>
+                                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                    <children>
+                                        <Label prefWidth="120.0" text="Última visita:" />
+                                        <Label fx:id="lblUltimaVisita" text="-" />
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
                     </children>
                 </HBox>
                 <Label styleClass="subtitulo" text="Historial de visitas" />
@@ -74,6 +88,15 @@
                         <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                     </columnResizePolicy>
                 </TableView>
+                <Label styleClass="subtitulo" text="Registrar visita" />
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <DatePicker fx:id="dateVisita" prefWidth="160.0" promptText="Fecha" />
+                        <TextField fx:id="txtMotivo" promptText="Motivo" HBox.hgrow="ALWAYS" />
+                        <TextField fx:id="txtImporte" prefWidth="120.0" promptText="Importe (€)" />
+                        <Button fx:id="btnRegistrar" mnemonicParsing="false" onAction="#registrarVisita" styleClass="boton-destacado" text="Registrar" />
+                    </children>
+                </HBox>
             </children>
             <padding>
                 <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
