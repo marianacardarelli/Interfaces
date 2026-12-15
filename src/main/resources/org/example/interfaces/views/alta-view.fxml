@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="600.0" prefWidth="900.0" stylesheets="@../css/Styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.interfaces.controllers.AltaController">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="15.0" styleClass="cabecera" BorderPane.alignment="CENTER">
+            <children>
+                <Label styleClass="titulo" text="Clínica Huellas" />
+                <Pane HBox.hgrow="ALWAYS" />
+                <Label styleClass="alumno" text="Mariana Cardarelli" />
+            </children>
+            <padding>
+                <Insets bottom="10.0" left="15.0" right="15.0" top="10.0" />
+            </padding>
+        </HBox>
+    </top>
+    <center>
+        <VBox spacing="15.0" BorderPane.alignment="CENTER">
+            <children>
+                <Label styleClass="subtitulo" text="Nueva mascota" />
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <Label prefWidth="200.0" text="Nombre *" />
+                        <TextField fx:id="txtNombre" prefWidth="300.0" promptText="Nombre de la mascota" />
+                    </children>
+                </HBox>
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <Label prefWidth="200.0" text="Especie *" />
+                        <ChoiceBox fx:id="choiceEspecie" prefWidth="300.0" />
+                    </children>
+                </HBox>
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <Label prefWidth="200.0" text="Fecha de nacimiento" />
+                        <DatePicker fx:id="dateNacimiento" prefWidth="300.0" promptText="dd/mm/aaaa" />
+                    </children>
+                </HBox>
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <Label prefWidth="200.0" text="Dueño *" />
+                        <TextField fx:id="txtDueno" prefWidth="300.0" promptText="Nombre del propietario" />
+                    </children>
+                </HBox>
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <Label prefWidth="200.0" text="Teléfono" />
+                        <TextField fx:id="txtTelefono" prefWidth="300.0" promptText="Solo números" />
+                    </children>
+                </HBox>
+                <Label text="* Campo obligatorio" />
+            </children>
+            <padding>
+                <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+            </padding>
+        </VBox>
+    </center>
+    <bottom>
+        <HBox alignment="CENTER_RIGHT" spacing="10.0" styleClass="resumen" BorderPane.alignment="CENTER">
+            <children>
+                <Button fx:id="btnGuardar" defaultButton="true" mnemonicParsing="false" onAction="#guardar" styleClass="boton-principal" text="Guardar" />
+                <Button fx:id="btnCancelar" cancelButton="true" mnemonicParsing="false" onAction="#cancelar" styleClass="boton-secundario" text="Cancelar" />
+            </children>
+            <padding>
+                <Insets bottom="10.0" left="15.0" right="15.0" top="10.0" />
+            </padding>
+        </HBox>
+    </bottom>
+</BorderPane>

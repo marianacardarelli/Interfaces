@@ -11,6 +11,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import org.example.interfaces.common.SceneNavigator;
 import org.example.interfaces.data.MascotaDAO;
 import org.example.interfaces.models.Mascota;
 import org.example.interfaces.models.Visita;
@@ -167,10 +168,11 @@ public class PrincipalController implements Initializable {
     /**
      * Botón "Nueva Mascota". Se implementa en la H5.
      *
-     * @param actionEvent evento generado al pulsar el botón
+     * @param event evento generado al pulsar el botón
      */
     @FXML
-    public void nuevaMascota(ActionEvent actionEvent) {
+    void nuevaMascota(ActionEvent event) {
+        SceneNavigator.navigateToInjection("alta-view.fxml", "Clínica Huellas - Alta de mascota");
     }
 
     /**

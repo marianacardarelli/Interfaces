@@ -4,6 +4,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import org.example.interfaces.AppG1;
+import org.example.interfaces.controllers.AltaController;
 import org.example.interfaces.controllers.PrincipalController;
 import org.example.interfaces.data.MascotaDAO;
 
@@ -75,8 +76,8 @@ public class SceneNavigator {
         fxmlLoader.setControllerFactory(type -> {
             switch (fxml) {
                 case "principal-view.fxml": return new PrincipalController(mascotaDAO);
-                // Cuando existan, se añaden aquí:
-                // case "alta-view.fxml":  return new AltaController(mascotaDAO);
+
+                case "alta-view.fxml": return new AltaController(mascotaDAO);
                 // case "ficha-view.fxml": return new FichaController(mascotaDAO);
             }
             throw new IllegalArgumentException("Vista no soportada: " + fxml);
