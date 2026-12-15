@@ -29,7 +29,7 @@ public class PrincipalController {
     private TableColumn colDueno;
     @FXML
     private Label lblFacturado;
-    
+
 
     @FXML
     public void verFicha(ActionEvent actionEvent) {

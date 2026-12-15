@@ -1,6 +1,7 @@
 module org.example.interfaces {
     requires javafx.controls;
     requires javafx.fxml;
+    requires static lombok;
 
     opens org.example.interfaces to javafx.fxml;
     exports org.example.interfaces;
