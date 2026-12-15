@@ -13,16 +13,19 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import org.example.interfaces.data.MascotaDAO;
 import org.example.interfaces.models.Mascota;
+import org.example.interfaces.models.Visita;
 
 import java.net.URL;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Optional;
 import java.util.ResourceBundle;
 
 /**
  * Controlador de la ventana principal.
  * <p>
- * Muestra el listado de mascotas (H1), permite buscarlas por nombre (H2)
- * y darlas de baja (H3).
+ * Muestra el listado de mascotas (H1), permite buscarlas por nombre (H2),
+ * darlas de baja (H3) y muestra el resumen de la clínica (H4).
  * </p>
  */
 public class PrincipalController implements Initializable {
@@ -87,7 +90,8 @@ public class PrincipalController implements Initializable {
      * Se invoca automáticamente después de cargar el FXML.
      * <p>
      * Configura las columnas de la tabla, carga las mascotas, prepara la
-     * búsqueda y desactiva el botón Eliminar mientras no haya selección.
+     * búsqueda, desactiva el botón Eliminar mientras no haya selección
+     * y calcula el resumen.
      * </p>
      */
     @Override
@@ -108,6 +112,9 @@ public class PrincipalController implements Initializable {
         tablaMascotas.getSelectionModel().selectedItemProperty().addListener((observable, oldSelection, newSelection) -> {
             btnEliminar.setDisable(newSelection == null);
         });
+
+        /* H4: resumen */
+        actualizarResumen();
     }
 
     /**
@@ -123,6 +130,38 @@ public class PrincipalController implements Initializable {
                 tablaMascotas.getItems().add(mascota);
             }
         }
+    }
+
+    /**
+     * H4: calcula cuántas mascotas hay de cada especie y el total
+     * facturado por la clínica, y los muestra en el resumen.
+     */
+    private void actualizarResumen() {
+        /* Cuántas mascotas hay de cada especie: especie -> cantidad */
+        Map<String, Integer> porEspecie = new HashMap<>();
+        for (Mascota mascota : mascotaDAO.findAll()) {
+            String especie = mascota.getEspecie();
+            if (porEspecie.containsKey(especie)) {
+                porEspecie.put(especie, porEspecie.get(especie) + 1);
+            } else {
+                porEspecie.put(especie, 1);
+            }
+        }
+
+        String textoEspecies = "";
+        for (String especie : porEspecie.keySet()) {
+            textoEspecies = textoEspecies + especie + ": " + porEspecie.get(especie) + "   ";
+        }
+        lblEspecies.setText(textoEspecies);
+
+        /* Total facturado: suma de los importes de todas las visitas */
+        double totalFacturado = 0;
+        for (Mascota mascota : mascotaDAO.findAll()) {
+            for (Visita visita : mascota.getVisitas()) {
+                totalFacturado = totalFacturado + visita.getImporte();
+            }
+        }
+        lblFacturado.setText("Total facturado: " + String.format("%.2f €", totalFacturado));
     }
 
     /**
@@ -145,7 +184,8 @@ public class PrincipalController implements Initializable {
 
     /**
      * H3: botón "Eliminar". Pide confirmación y, si se acepta, borra la
-     * mascota seleccionada (sus visitas se borran con ella) y recarga la tabla.
+     * mascota seleccionada (sus visitas se borran con ella), recarga la
+     * tabla y actualiza el resumen.
      *
      * @param actionEvent evento generado al pulsar el botón
      */
@@ -165,6 +205,7 @@ public class PrincipalController implements Initializable {
         if (respuesta.isPresent() && respuesta.get() == ButtonType.OK) {
             mascotaDAO.deleteById(seleccionada.getId());
             cargarTabla();
+            actualizarResumen();
         }
     }
 }
