@@ -11,6 +11,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import org.example.interfaces.common.AppContext;
 import org.example.interfaces.common.SceneNavigator;
 import org.example.interfaces.data.MascotaDAO;
 import org.example.interfaces.models.Mascota;
@@ -26,7 +27,8 @@ import java.util.ResourceBundle;
  * Controlador de la ventana principal.
  * <p>
  * Muestra el listado de mascotas (H1), permite buscarlas por nombre (H2),
- * darlas de baja (H3) y muestra el resumen de la clínica (H4).
+ * darlas de baja (H3), muestra el resumen de la clínica (H4) y da acceso
+ * al alta (H5) y a la ficha (H6).
  * </p>
  */
 public class PrincipalController implements Initializable {
@@ -91,8 +93,8 @@ public class PrincipalController implements Initializable {
      * Se invoca automáticamente después de cargar el FXML.
      * <p>
      * Configura las columnas de la tabla, carga las mascotas, prepara la
-     * búsqueda, desactiva el botón Eliminar mientras no haya selección
-     * y calcula el resumen.
+     * búsqueda, desactiva los botones Eliminar y Ver ficha mientras no haya
+     * selección y calcula el resumen.
      * </p>
      */
     @Override
@@ -108,10 +110,12 @@ public class PrincipalController implements Initializable {
         /* H2: cada vez que cambia el texto de búsqueda, se vuelve a filtrar */
         txtBuscar.textProperty().addListener((observable, oldValue, newValue) -> cargarTabla());
 
-        /* H3: sin fila seleccionada no se puede eliminar (diseño defensivo) */
+        /* H3 y H6: sin fila seleccionada no se puede eliminar ni ver la ficha (diseño defensivo) */
         btnEliminar.setDisable(true);
+        btnVerFicha.setDisable(true);
         tablaMascotas.getSelectionModel().selectedItemProperty().addListener((observable, oldSelection, newSelection) -> {
             btnEliminar.setDisable(newSelection == null);
+            btnVerFicha.setDisable(newSelection == null);
         });
 
         /* H4: resumen */
@@ -166,7 +170,7 @@ public class PrincipalController implements Initializable {
     }
 
     /**
-     * Botón "Nueva Mascota". Se implementa en la H5.
+     * H5: botón "Nueva Mascota". Abre la pantalla de alta.
      *
      * @param event evento generado al pulsar el botón
      */
@@ -176,12 +180,16 @@ public class PrincipalController implements Initializable {
     }
 
     /**
-     * Botón "Ver Ficha". Se implementa en la H6.
+     * H6: botón "Ver Ficha". Guarda la mascota seleccionada en el
+     * AppContext y abre la pantalla de la ficha.
      *
-     * @param actionEvent evento generado al pulsar el botón
+     * @param event evento generado al pulsar el botón
      */
     @FXML
-    public void verFicha(ActionEvent actionEvent) {
+    void verFicha(ActionEvent event) {
+        Mascota seleccionada = tablaMascotas.getSelectionModel().getSelectedItem();
+        AppContext.getInstance().put("mascota", seleccionada);
+        SceneNavigator.navigateToInjection("ficha-view.fxml", "Clínica Huellas - Ficha de mascota");
     }
 
     /**
