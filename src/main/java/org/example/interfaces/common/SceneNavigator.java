@@ -5,9 +5,7 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import org.example.interfaces.AppG1;
 import org.example.interfaces.controllers.PrincipalController;
-import org.example.interfaces.data.DAO;
-import org.example.interfaces.models.Mascota;
-import org.example.interfaces.models.Visita;
+import org.example.interfaces.data.MascotaDAO;
 
 import java.io.IOException;
 
@@ -15,7 +13,7 @@ import java.io.IOException;
  * Clase utilitaria para navegar entre las vistas FXML de la aplicación.
  * <p>
  * Mantiene una única referencia al {@link Stage} compartido y cambia la escena
- * mostrada en él. También guarda los DAO para inyectarlos en los controladores.
+ * mostrada en él. También guarda el DAO para inyectarlo en los controladores.
  * Todos sus miembros son estáticos.
  * </p>
  */
@@ -25,10 +23,7 @@ public class SceneNavigator {
     private static Stage stage;
 
     /** DAO de mascotas compartido por los controladores. */
-    private static DAO<Mascota> mascotaDAO;
-
-    /** DAO de visitas compartido por los controladores. */
-    private static DAO<Visita> visitaDAO;
+    private static MascotaDAO mascotaDAO;
 
     /**
      * Registra el escenario que se utilizará en las siguientes navegaciones.
@@ -40,14 +35,12 @@ public class SceneNavigator {
     }
 
     /**
-     * Registra los DAO que se inyectarán en los controladores.
+     * Registra el DAO que se inyectará en los controladores.
      *
      * @param mascotaDAO DAO de mascotas
-     * @param visitaDAO  DAO de visitas
      */
-    public static void setDAO(DAO<Mascota> mascotaDAO, DAO<Visita> visitaDAO) {
+    public static void setDAO(MascotaDAO mascotaDAO) {
         SceneNavigator.mascotaDAO = mascotaDAO;
-        SceneNavigator.visitaDAO = visitaDAO;
     }
 
     /**
@@ -70,7 +63,7 @@ public class SceneNavigator {
 
     /**
      * Carga la vista FXML indicada creando su controlador mediante una factoría,
-     * para poder inyectarle los DAO por el constructor.
+     * para poder inyectarle el DAO por el constructor.
      *
      * @param fxml  nombre del fichero FXML a cargar (relativo a {@code views/})
      * @param title título de la ventana
@@ -81,10 +74,10 @@ public class SceneNavigator {
 
         fxmlLoader.setControllerFactory(type -> {
             switch (fxml) {
-                case "principal-view.fxml": return new PrincipalController(mascotaDAO, visitaDAO);
+                case "principal-view.fxml": return new PrincipalController(mascotaDAO);
                 // Cuando existan, se añaden aquí:
                 // case "alta-view.fxml":  return new AltaController(mascotaDAO);
-                // case "ficha-view.fxml": return new FichaController(mascotaDAO, visitaDAO);
+                // case "ficha-view.fxml": return new FichaController(mascotaDAO);
             }
             throw new IllegalArgumentException("Vista no soportada: " + fxml);
         });
