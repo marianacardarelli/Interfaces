@@ -1,0 +1,38 @@
+.root {
+    -fx-font-size: 14pt;
+    -fx-background-color: white;
+}
+.cabecera {
+    -fx-background-color: #2E7D6B;
+}
+.titulo {
+    -fx-font-size: 20pt;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+.alumno {
+    -fx-text-fill: white;
+}
+.subtitulo {
+    -fx-font-size: 14pt;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2E7D6B;
+}
+.boton-principal {
+    -fx-background-color: #2E7D6B;
+    -fx-text-fill: white;
+}
+.boton-destacado {
+    -fx-background-color: #F28C28;
+    -fx-text-fill: white;
+}
+.boton-secundario {
+    -fx-background-color: #E0E0E0;
+    -fx-text-fill: #333333;
+}
+.resumen {
+    -fx-background-color: #F2F2F2;
+}
+.table-row-cell:selected {
+    -fx-background-color: #F28C28;
+}
