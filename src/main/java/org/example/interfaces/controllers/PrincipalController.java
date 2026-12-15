@@ -18,7 +18,7 @@ import java.util.ResourceBundle;
 /**
  * Controlador de la ventana principal.
  * <p>
- * Muestra el listado de mascotas (H1).
+ * Muestra el listado de mascotas (H1) y permite buscarlas por nombre (H2).
  * </p>
  */
 public class PrincipalController implements Initializable {
@@ -82,7 +82,7 @@ public class PrincipalController implements Initializable {
     /**
      * Se invoca automáticamente después de cargar el FXML.
      * <p>
-     * Configura las columnas de la tabla y carga las mascotas.
+     * Configura las columnas de la tabla, carga las mascotas y prepara la búsqueda.
      * </p>
      */
     @Override
@@ -94,15 +94,23 @@ public class PrincipalController implements Initializable {
 
         /* H1: cargar las mascotas */
         cargarTabla();
+
+        /* H2: cada vez que cambia el texto de búsqueda, se vuelve a filtrar */
+        txtBuscar.textProperty().addListener((observable, oldValue, newValue) -> cargarTabla());
     }
 
     /**
-     * H1: rellena la tabla con todas las mascotas.
+     * H1 y H2: rellena la tabla con las mascotas cuyo nombre contiene
+     * el texto escrito en el buscador (sin distinguir mayúsculas).
      */
     private void cargarTabla() {
+        String texto = txtBuscar.getText().trim().toLowerCase();
+
         tablaMascotas.getItems().clear();
         for (Mascota mascota : mascotaDAO.findAll()) {
-            tablaMascotas.getItems().add(mascota);
+            if (mascota.getNombre().toLowerCase().contains(texto)) {
+                tablaMascotas.getItems().add(mascota);
+            }
         }
     }
 
