@@ -151,14 +151,16 @@ public class FichaController implements Initializable {
     }
 
     /**
-     * Suma los importes de todas las visitas y muestra el total facturado.
+     * H6 y H8: muestra el número de visitas de la mascota y la suma
+     * de sus importes (coste total).
      */
     private void actualizarTotal() {
         double total = 0;
         for (Visita visita : mascota.getVisitas()) {
             total += visita.getImporte();
         }
-        lblTotalFacturado.setText("Total facturado: " + String.format("%.2f €", total));
+        lblTotalFacturado.setText("Visitas: " + mascota.getVisitas().size()
+                + "   Total facturado: " + String.format("%.2f €", total));
     }
 
     /**

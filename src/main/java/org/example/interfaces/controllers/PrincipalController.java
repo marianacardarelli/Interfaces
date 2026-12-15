@@ -138,8 +138,9 @@ public class PrincipalController implements Initializable {
     }
 
     /**
-     * H4: calcula cuántas mascotas hay de cada especie y el total
-     * facturado por la clínica, y los muestra en el resumen.
+     * H4 y H8: calcula cuántas mascotas hay de cada especie, el número
+     * total de visitas y el total facturado por la clínica, y los muestra
+     * en el resumen.
      */
     private void actualizarResumen() {
         /* Cuántas mascotas hay de cada especie: especie -> cantidad */
@@ -159,13 +160,16 @@ public class PrincipalController implements Initializable {
         }
         lblEspecies.setText(textoEspecies);
 
-        /* Total facturado: suma de los importes de todas las visitas */
+        /* H8: número de visitas y total facturado de todas las mascotas */
+        int totalVisitas = 0;
         double totalFacturado = 0;
         for (Mascota mascota : mascotaDAO.findAll()) {
             for (Visita visita : mascota.getVisitas()) {
+                totalVisitas = totalVisitas + 1;
                 totalFacturado = totalFacturado + visita.getImporte();
             }
         }
+        lblVisitas.setText("Visitas: " + totalVisitas);
         lblFacturado.setText("Total facturado: " + String.format("%.2f €", totalFacturado));
     }
 
